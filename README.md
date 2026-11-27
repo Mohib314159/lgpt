@@ -6,23 +6,52 @@ This was my second coursework for CS141 Functional Programming at Warwick (2025�
 
 📄 **[Read the full report (PDF)](report.pdf)**. It covers the design decisions, the hardest bugs and what I learned.
 
+## By the numbers
+
+| | |
+|---|---|
+| Result | **93/100, top in cohort** (CW1: 90%) |
+| Tests | **109/109 passing in 0.01s**, 98 of them my own |
+| My tests by area | Simplify 30 · Differentiate 26 · Integrate 17 · Series 13 · toSeries 6 · division 3 · Num instance 3 |
+| Commands added beyond the spec | 11 |
+| Differentiation rules | 7 (chain, product, power, sin, cos, exp, ln) |
+| Built-in series | sin, cos, exp, tan, fib, plus any polynomial |
+| sin(1) from 15 series terms | exact fraction `209594293/249080832`, error **7.6 × 10⁻¹³** |
+| √2 by Newton's method | **5 iterations** from x = 1, error **1.6 × 10⁻¹²** |
+| Series arithmetic | exact rationals, so sin²x + cos²x = 1 holds with zero error |
+
 ## What it does
+
+Real output from the REPL:
 
 ```
 > Simplify (x+1)^2
-x^2 + 2x + 1
+simplified: x^2 + 2x + 1
 
-> Differentiate sin(x^2) wrt x
-> Differentiate step by step sin(x^2) wrt x     (numbered trace of each rule used)
+> Differentiate step by step sin(x^2) wrt x
+Differentiating sin(x^2) w.r.t. x:
+  1. Chain rule: d(sin(x^2)) = cos(x^2) * d(x^2)
+  2. Power rule: d(x^2)
+  3. Variable rule: d/dx(x) = 1
+Result: cos(x^2)2x
+
 > Integrate x^2 + cos(x) wrt x
-> Find root of x^2 - 2 near 1 wrt x             (Newton's method, gives √2)
+Integral of x^2 + cos(x) w.r.t. x = 1/3x^3 + sin(x) + C
 
-> Let f = x^2 + sin(x)
-> Differentiate f wrt x
+> Find root of x^2 - 2 near 1 wrt x
+Root of x^2 - 2 near 1.0:
+  x = 1.4142135623746899
+  Converged in 5 iterations
 
-> Series for sin
+> What is the power series for sin?
+Power series for sin: x - 1/6x^3 + 1/120x^5 - 1/5040x^7 + 1/362880x^9 - 1/39916800x^11 + ...
+
 > Evaluate sin(x) at 1 using 15 terms
+Evaluating sin(x) at x=1 using 15 terms:
+209594293/249080832 ~= 0.8414709848086585
+
 > Multiply the series for sin and cos
+Product of sin and cos series: x - 2/3x^3 + 2/15x^5 - 4/315x^7 + 2/2835x^9 - 4/155925x^11 + ...
 ```
 
 Type `help` in the REPL to see every command.
@@ -58,4 +87,4 @@ stack test
 
 ## What I wrote
 
-The module provided a skeleton REPL and a spec for exercises 1–8, which I completed: dates, arithmetic in words, and Remember/Tell me about. Everything in the sections above was my extension beyond the spec. That covers the symbolic engine, power series, their parser commands and the `SymTests` test suite.
+The module provided a skeleton REPL and a spec for exercises 1–8, which I completed: greetings, dates, arithmetic in words ("two plus three times four"), Remember/Tell me about, and reusing the last answer ("what is that plus two?"). Everything in the sections above was my extension beyond the spec. That covers the symbolic engine, power series, their parser commands and the `SymTests` test suite.
