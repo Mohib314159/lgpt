@@ -4,6 +4,8 @@ A computer algebra system in Haskell, built as a terminal chatbot. It simplifies
 
 This was my second coursework for CS141 Functional Programming at Warwick (2025–26), and it got **93/100, the top mark in the cohort**.
 
+📄 **[Read the full report (PDF)](report.pdf)**. It covers the design decisions, the hardest bugs and what I learned.
+
 ## What it does
 
 ```
