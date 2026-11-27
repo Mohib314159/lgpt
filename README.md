@@ -6,20 +6,6 @@ This was my second coursework for CS141 Functional Programming at Warwick (2025�
 
 📄 **[Read the full report (PDF)](report.pdf)**. It covers the design decisions, the hardest bugs and what I learned.
 
-## By the numbers
-
-| | |
-|---|---|
-| Result | **93/100, top in cohort** (CW1: 90%) |
-| Tests | **109/109 passing in 0.01s**, 98 of them my own |
-| My tests by area | Simplify 30 · Differentiate 26 · Integrate 17 · Series 13 · toSeries 6 · division 3 · Num instance 3 |
-| Commands added beyond the spec | 11 |
-| Differentiation rules | 7 (chain, product, power, sin, cos, exp, ln) |
-| Built-in series | sin, cos, exp, tan, fib, plus any polynomial |
-| sin(1) from 15 series terms | exact fraction `209594293/249080832`, error **7.6 × 10⁻¹³** |
-| √2 by Newton's method | **5 iterations** from x = 1, error **1.6 × 10⁻¹²** |
-| Series arithmetic | exact rationals, so sin²x + cos²x = 1 holds with zero error |
-
 ## What it does
 
 Real output from the REPL:
